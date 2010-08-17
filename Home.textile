@@ -41,3 +41,25 @@ Now we need to set up our controller:
 end</pre>
 
 Now to start the authentication process you just need to send the user to the @oauth_authorize_path@ in your app.
+
+To pass extra parameters such as SSL, simply use the site parameter as a hash. Refer to Faraday::Connection.initialize
+
+<pre>
+def client
+    ca_file = File.join('ca_file_path')
+    @client ||= OAuth2::Client.new(
+      'appid', 'app_secret', 
+      {
+        # Faraday treats the site param if it is a hash as the options hash
+        :site => {
+          :url=>'https://graph.facebook.com', 
+          :ssl=>{
+            :verify=>OpenSSL::SSL::VERIFY_PEER,
+            :ca_file =>ca_file
+          }
+        },
+        # doesnt have to be NetHttp
+        :adapter => :NetHttp}
+    )
+end
+</pre>
