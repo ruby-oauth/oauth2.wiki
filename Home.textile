@@ -1,29 +1,43 @@
-<pre>require 'rubygems'
-require 'sinatra'
-require 'oauth2'
-require 'json'
+First, add @oauth2@ to your gems in @config/environment.rb@:
 
-def client
-  OAuth2::Client.new('app_id', 'app_secret', :site => 'https://graph.facebook.com')
-end
+<pre>config.gem 'oauth2'</pre>
 
-get '/auth/facebook' do
-  redirect client.web_server.authorize_url(
-    :redirect_uri => redirect_uri, 
-    :scope => 'email,offline_access'
-  )
-end
+Next, let's create a controller:
 
-get '/auth/facebook/callback' do
-  access_token = client.web_server.get_access_token(params[:code], :redirect_uri => redirect_uri)
-  user = JSON.parse(access_token.get('/me'))
+<pre>script/generate controller oauth</pre>
 
-  user.inspect
-end
+Now let's make routes for it. In your @config/routes.rb@ do:
 
-def redirect_uri
-  uri = URI.parse(request.url)
-  uri.path = '/auth/facebook/callback'
-  uri.query = nil
-  uri.to_s
+<pre>map.oauth_authorize '/oauth/start', :controller => 'oauth', :action => 'start'
+map.oauth_callback '/oauth/callback', :controller => 'oauth', :action => 'callback'</pre>
+
+Now we need to set up our controller:
+
+<pre>class OauthController < ApplicationController
+  def start
+    redirect_to client.web_server.authorize_url(
+      :redirect_uri => oauth_callback_url
+    )
+  end
+
+  def callback
+    access_token = client.web_server.get_access_token(
+      params[:code], :redirect_uri => oauth_callback_url
+    )
+
+    user_json = access_token.get('/me')
+    # in reality you would at this point store the access_token.token value as well as 
+    # any user info you wanted
+    render :json => user_json
+  end
+
+  protected
+
+  def client
+    @client ||= OAuth2::Client.new(
+      'app_id', 'app_secret', :site => 'https://graph.facebook.com'
+    )
+  end
 end</pre>
+
+Now to start the authentication process you just need to send the user to the @oauth_authorize_path@ in your app.
