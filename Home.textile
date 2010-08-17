@@ -1,1 +1,3 @@
-Welcome to the oauth2 wiki!
+Welcome to the OAuth2 Gem wiki.
+
+* [[Examples]]
