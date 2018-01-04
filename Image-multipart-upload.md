@@ -1,7 +1,7 @@
 because `oauth2` is using `faraday` gem to do the http request.  
 so we can upload image in `faraday` way.    
 the `block` passing to `OAuth2::Client` is the one to `Faraday::Builder`  
-your can read [faraday#advanced-middleware-usage](https://github.com/technoweenie/faraday#advanced-middleware-usage) to understand how it work.  
+your can read [faraday#advanced-middleware-usage](https://github.com/lostisland/faraday#advanced-middleware-usage) to understand how it work.  
 here are two key part to upload image.  
 
 ``` ruby
