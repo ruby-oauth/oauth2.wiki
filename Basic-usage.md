@@ -36,7 +36,7 @@ response.body
 # => "{\"attribute1\":\"value1\",\"attribute2\":\"value2\"}"
 
 # Or parsed content, depends on content type
-responses.parsed
+response.parsed
 # => {"attribute1"=>"value1", "attribute2"=>"value2"}
 ```
 
