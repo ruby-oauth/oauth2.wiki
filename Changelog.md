@@ -1,3 +1,9 @@
+# NEW CHANGELOGS
+
+The Changelog is now maintained at https://github.com/oauth-xx/oauth2/blob/master/CHANGELOG.md
+
+# OLD CHANGELOGS
+
 * [0.5.0 - July 29, 2011](https://github.com/intridea/oauth2/compare/v0.4.1...v0.5.0)
 * [0.4.1 - April 20, 2011](https://github.com/intridea/oauth2/compare/v0.4.0...v0.4.1)
 * [0.4.0 - April 20, 2011](https://github.com/intridea/oauth2/compare/v0.3.0...v0.4.0)
