@@ -1,6 +1,8 @@
 # Examples
 
+## Google 2-legged JWT
 
+See: [`spec/examples/google_spec.rb`](spec/examples/google_spec.rb)
 
 ## omniauth-facebook
 
