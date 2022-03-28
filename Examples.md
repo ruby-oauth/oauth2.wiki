@@ -2,7 +2,7 @@
 
 ## Google 2-legged JWT
 
-See: [`spec/examples/google_spec.rb`](spec/examples/google_spec.rb)
+See: [`spec/examples/google_spec.rb`](https://github.com/oauth-xx/oauth2/blob/master/spec/examples/google_spec.rb)
 
 ## omniauth-facebook
 
