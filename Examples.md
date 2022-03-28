@@ -1,8 +1,12 @@
 # Examples
 
+
+
 ## omniauth-facebook
 
 Use with `omniauth-facebook` gem: https://github.com/simi/omniauth-facebook
+
+Use with v2+ of this gem.
 
 ```ruby
 OAuth2::Response.register_parser(:facebook, []) do |body, response|
